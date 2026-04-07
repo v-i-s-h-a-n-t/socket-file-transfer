@@ -48,7 +48,7 @@ def start_server():
     finally:
         client_socket.close()
         server_socket.close()
-        print("[SERVER] Connections closed.")
+        print("[SERVER] Connection closed.")
 
 if __name__ == "__main__":
     start_server()
