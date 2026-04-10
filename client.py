@@ -43,9 +43,9 @@ class FileClient:
         client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         try:
             client.connect(self.addr)
-            print("Connected to the server.")
+            print("Successfully connected to the server.")
 
-            filename = input("Enter filename to download from server: ").strip()
+            filename = input("Enter filename to download from the server: ").strip()
             if not filename:
                 print("No filename provided.")
                 return
