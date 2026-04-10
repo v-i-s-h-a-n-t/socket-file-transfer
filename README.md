@@ -14,7 +14,6 @@ This project demonstrates a basic client-server file transfer workflow:
 ## Project Files
 
 - `fileserver.py`: Starts the TCP server, receives filename requests, and sends file contents.
-
 - `client.py`: Connects to the server, requests a file, receives bytes, and writes them to `downloaded_<filename>`.
 
 ## How to Use
@@ -46,5 +45,5 @@ Make sure `IP` and `PORT` match between server and client.
 
 ## Authors
 
-[Anav Chand (S11221203)](https://github.com/anav5704)
-[Vishant Kumar (S11230430)](https://github.com/v-i-s-h-a-n-t)
+- [Anav Chand (S11221203)](https://github.com/anav5704)
+- [Vishant Kumar (S11230430)](https://github.com/v-i-s-h-a-n-t)
