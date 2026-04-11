@@ -20,10 +20,11 @@ class FileServer:
     
     def run(self) -> None:
         try:
+            # Start the server and wait for a connection
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
                 server.bind(self.addr)
                 server.listen()
-                print("Server is waiting to accept connection...")
+                print("Server is waiting for connection...")
                 conn, addr = server.accept()
                 self.handle_client(conn, addr)
         except OSError as err:
@@ -38,18 +39,22 @@ class FileServer:
     def handle_client(self, conn: socket.socket, addr: tuple[str, int]) -> None:
         print(f"Client connected from {addr[0]}")
         with conn:
+            # Get the filename the client wants
             request = conn.recv(self.size).decode(self.format).strip()
             print(f"Client has requested file: {request}")
 
+            # Check if file exists
             if not request or not os.path.isfile(request):
                 conn.sendall("ERROR|file does not exist\n".encode(self.format))
                 print("Requested file does not exist. Sent error message.")
                 return
 
+            # Send file size first
             filesize = os.path.getsize(request)
             conn.sendall(f"OK|{filesize}\n".encode(self.format))
             print(f"Sending {request} ({filesize} bytes)")
 
+            # Send the file in chunks
             sent = 0
             with open(request, "rb") as f:
                 while True:

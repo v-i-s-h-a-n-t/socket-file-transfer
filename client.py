@@ -18,6 +18,7 @@ class FileClient:
         self.format = FORMAT
 
     def receive_header(self, sock: socket.socket) -> tuple[str, bytes]:
+        # Read the response from the server
         buffer = b""
         while b"\n" not in buffer:
             chunk = sock.recv(self.size)
@@ -34,6 +35,7 @@ class FileClient:
         print(f"\rDownload progress: {percent}%", end="", flush=True)
 
     def get_save_path(self, filename: str) -> str:
+        # Save file as filename_downloaded.extension
         parts = filename.rsplit(".", 1)
         if len(parts) == 2:
             return f"{parts[0]}_downloaded.{parts[1]}"
@@ -42,14 +44,17 @@ class FileClient:
     def run(self) -> None:
         client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         try:
+            # Connect to the server
             client.connect(self.addr)
             print("Successfully connected to the server.")
 
+            # Ask user which file to download
             filename = input("Enter filename to download from the server: ").strip()
             if not filename:
                 print("No filename provided.")
                 return
 
+            # Send the requested filename to the server
             client.sendall(filename.encode(self.format))
 
             header, remainder = self.receive_header(client)
@@ -59,12 +64,14 @@ class FileClient:
                 print(f"Server error: {payload}")
                 return
 
+            # Start receiving the file
             filesize = int(payload)
             save_path = self.get_save_path(filename)
             print(f"Receiving {filename} ({filesize} bytes) -> {save_path}")
 
             received = 0
             with open(save_path, "wb") as f:
+                # Write any data that came with the header
                 if remainder:
                     f.write(remainder)
                     received += len(remainder)
