@@ -1,5 +1,9 @@
 Socket File Transfer
 --------------------
+Group Members
+-------------
+Anav Chand - S11221203
+Vishant Kumar - S11230430
 
 A simple Python socket-based app for transferring a single file from a server to a client over TCP.
 
@@ -48,9 +52,3 @@ Edit these constants in both fileserver.py and client.py:
 - FORMAT (string encoding, default: utf-8)
 
 Make sure IP and PORT match between server and client.
-
-Authors
--------
-
-- Anav Chand (S11221203)
-- Vishant Kumar (S11230430)
