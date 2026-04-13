@@ -1,6 +1,6 @@
-# Authors
-# Anav Chand (S11221203)
-# Vishant Kumar (S11230430)
+# Group Members
+# Anav Chand - S11221203
+# Vishant Kumar - S11230430
 
 import os
 import socket
@@ -37,7 +37,7 @@ class FileServer:
         print(f"\rSending Progress: {percent}%", end="", flush=True)
 
     def handle_client(self, conn: socket.socket, addr: tuple[str, int]) -> None:
-        print(f"Client connected from {addr[0]}")
+        print(f"Client connected from {addr[0]}. Server is ready for communication.")
         with conn:
             # Get the filename the client wants
             request = conn.recv(self.size).decode(self.format).strip()
@@ -52,7 +52,7 @@ class FileServer:
             # Send file size first
             filesize = os.path.getsize(request)
             conn.sendall(f"OK|{filesize}\n".encode(self.format))
-            print(f"Sending {request} ({filesize} bytes)")
+            print(f"Sending file: {request} ({filesize} bytes)")
 
             # Send the file in chunks
             sent = 0

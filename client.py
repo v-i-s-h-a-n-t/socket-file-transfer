@@ -1,6 +1,6 @@
-# Authors
-# Anav Chand (S11221203)
-# Vishant Kumar (S11230430)
+# Group Members
+# Anav Chand - S11221203
+# Vishant Kumar - S11230430
 
 import socket
 
@@ -67,7 +67,7 @@ class FileClient:
             # Start receiving the file
             filesize = int(payload)
             save_path = self.get_save_path(filename)
-            print(f"Receiving {filename} ({filesize} bytes) -> {save_path}")
+            print(f"Receiving file: {filename} ({filesize} bytes) -> {save_path}")
 
             received = 0
             with open(save_path, "wb") as f:
