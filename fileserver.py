@@ -24,7 +24,7 @@ class FileServer:
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
                 server.bind(self.addr)
                 server.listen()
-                print("Server is waiting for connection...")
+                print("Server is waiting for connection.....")
                 conn, addr = server.accept()
                 self.handle_client(conn, addr)
         except OSError as err:
@@ -34,10 +34,10 @@ class FileServer:
         if total <= 0:
             return
         percent = min(100, int((sent / total) * 100))
-        print(f"\rSending Progress: {percent}%", end="", flush=True)
+        print(f"\rSending progress: {percent}%", end="", flush=True)
 
     def handle_client(self, conn: socket.socket, addr: tuple[str, int]) -> None:
-        print(f"Client connected from {addr[0]}. Server is ready for communication.")
+        print(f"Client has connected from IP: {addr[0]}. Server is ready for communication.")
         with conn:
             # Get the filename the client wants
             request = conn.recv(self.size).decode(self.format).strip()
@@ -46,12 +46,13 @@ class FileServer:
             # Check if file exists
             if not request or not os.path.isfile(request):
                 conn.sendall("ERROR|file does not exist\n".encode(self.format))
-                print("Requested file does not exist. Sent error message.")
+                print("Requested file does not exist. Sent error message to client.")
                 return
 
             # Send file size first
             filesize = os.path.getsize(request)
             conn.sendall(f"OK|{filesize}\n".encode(self.format))
+            print(f"Requested file exists! Initiating file transfer...")
             print(f"Sending file: {request} ({filesize} bytes)")
 
             # Send the file in chunks
