@@ -67,6 +67,7 @@ class FileClient:
             # Start receiving the file
             filesize = int(payload)
             save_path = self.get_save_path(filename)
+            print(f"Requested file exists on the server!")
             print(f"Receiving file: {filename} ({filesize} bytes) -> {save_path}")
 
             received = 0
